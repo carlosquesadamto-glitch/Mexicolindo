@@ -75,6 +75,29 @@ Aplicación web para celular, PC y TV. Todo se guarda en un Google Sheet.
 
 > **Si ya tenía la app instalada:** reemplace Code.gs e Index.html por las versiones nuevas y publique una nueva versión (ver "Actualizar el código después").
 
+## Usar la app desde GitHub (u otro sitio) conectada a su Google Sheet
+
+La app también se puede abrir desde una página publicada en GitHub Pages y trabajar **directo con su Google Sheet**. Se configura una sola vez:
+
+1. **Actualice el código.** Pegue los nuevos **Code.gs** e **Index.html** en Apps Script y guarde.
+2. **Cree la clave de acceso.** Publique una nueva versión, abra la app normal de Google y entre a **Cambios** (con el PIN de administrador). En **🔐 Clave de acceso de los aparatos** escriba una clave de al menos 6 caracteres y presione **Guardar**.
+   - Desde ese momento, cada celular, PC o TV pide la clave **una sola vez** y la recuerda.
+   - Esta clave es distinta del PIN: la usan todos los meseros. El PIN sigue siendo solo para Caja, Reportes y Cambios.
+3. **Permita el acceso desde internet.** En Apps Script vaya a **Implementar → Gestionar implementaciones → ✏️**:
+   - En **Quién tiene acceso** elija **Cualquier persona**.
+   - En **Versión** elija **Nueva versión** y presione **Implementar**. La dirección no cambia.
+
+   Es necesario porque la página de GitHub no puede iniciar sesión con Google. **Hágalo solo después de crear la clave:** con la clave creada, nadie puede ver ni crear comandas sin ella, ni desde GitHub ni desde la dirección de Google.
+4. **Conecte cada aparato.** Abra su página de GitHub y toque **🔌 Conectar con mi Google Sheet** (en la franja amarilla de arriba). Pegue la dirección de su app (la que termina en **/exec**) y la clave, y presione **Conectar**. Para la TV, abra la página con `?vista=tv` al final.
+
+**Para desconectar un aparato:** Cambios → **📡 Conexión** → **Desconectar este aparato**.
+
+**Para cambiar la clave:** escriba una nueva en Cambios → Clave de acceso. Todos los aparatos la pedirán de nuevo.
+
+**Protección contra intentos:** si alguien se equivoca de clave 10 veces seguidas, la app se bloquea 5 minutos para todos.
+
+La dirección de su app y la clave **no se guardan en GitHub**. Quedan solo en cada aparato que usted conecte.
+
 ## Imprimir tiquetes (papel de 4 cm)
 - **Al terminar de cobrar** aparece "✅ Pago completado" con el botón **🖨️ Imprimir tiquete**.
 - **Vista previa en PDF:** cada vez que se imprime (tiquete, pre-cuenta o reimpresión) se abre primero la **vista previa del PDF** del tiquete, de 40 mm de ancho. Desde ahí:
