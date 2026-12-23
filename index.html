@@ -1454,7 +1454,6 @@ function ticketRows(c, pre) {
   C(`Tel. ${TELEFONO}`, { b: 1 });
   C('Mexican Food');
   S();
-  if (pre) C('*** PRE-CUENTA ***', { b: 1 });
   L(`Tiquete #${c.id}`, '');
   T(`${f.toLocaleDateString('es-CR')} ${f.toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' })}`);
   T(etiqueta(c), { b: 1 });
