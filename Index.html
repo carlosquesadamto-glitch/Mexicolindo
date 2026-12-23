@@ -1594,11 +1594,9 @@ $('#pdf-dl').onclick = () => {
 function imprimirTicket(c, pre) {
   const t = $('#ticket');
   t.innerHTML = ticketHTML(c, pre);
-  // Medir el alto real para que la página mida 40 mm × lo justo (sin desperdiciar papel)
-  t.classList.add('medir');
-  const alto = Math.ceil(t.getBoundingClientRect().height * 25.4 / 96) + 3;
-  t.classList.remove('medir');
-  $('#ticket-page').textContent = `@media print{@page{size:40mm ${alto}mm;margin:0}}`;
+  // Sin tamaño de hoja a medida: se usa el papel que ya tiene el driver de la impresora
+  // (p. ej. POS-58 "48 x 3276 mm"). Algunos drivers dejan en cola las hojas a medida.
+  $('#ticket-page').textContent = '@media print{@page{margin:0}body>#ticket{margin:0 auto!important}}';
   try { window.print(); } catch (e) { toast('Este navegador no permite imprimir desde aquí', true); }
 }
 $('#done-print').onclick = () => { if (S.done) abrirPDF(S.done); };
